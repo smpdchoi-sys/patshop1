@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PetMarshmallow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#4b626a",
+                        "tertiary-fixed-dim": "#a0cfcf",
+                        "on-primary-fixed-variant": "#5e3e47",
+                        "tertiary-fixed": "#bbebeb",
+                        "outline-variant": "#d3c3c5",
+                        "on-background": "#1d1d03",
+                        "secondary-fixed": "#cee7f0",
+                        "primary-fixed": "#ffd9e2",
+                        "on-tertiary-container": "#3a6869",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#e7bbc6",
+                        "surface-variant": "#e6e5b9",
+                        "surface-dim": "#dedcb1",
+                        "surface-tint": "#78555e",
+                        "inverse-surface": "#323214",
+                        "background": "#fefccf",
+                        "outline": "#817476",
+                        "on-tertiary-fixed-variant": "#1e4e4e",
+                        "on-surface": "#1d1d03",
+                        "surface-container-low": "#f8f6c9",
+                        "on-primary-container": "#7a5761",
+                        "on-secondary-fixed": "#061e25",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#b6e6e6",
+                        "surface-container-highest": "#e6e5b9",
+                        "primary-container": "#ffd1dc",
+                        "surface": "#fefccf",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#b2cad3",
+                        "primary": "#78555e",
+                        "on-tertiary-fixed": "#002020",
+                        "on-secondary-container": "#516870",
+                        "inverse-primary": "#e7bbc6",
+                        "on-surface-variant": "#4f4446",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#344a52",
+                        "tertiary": "#386666",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fefccf",
+                        "inverse-on-surface": "#f5f3c7",
+                        "surface-container-high": "#eceabe",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#f2f0c4",
+                        "on-primary-fixed": "#2d141c",
+                        "secondary-container": "#cee7f0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "unit": "8px",
+                        "container-padding": "24px",
+                        "stack-sm": "8px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-lg": ["Quicksand"],
+                        "body-md": ["Quicksand"],
+                        "body-lg": ["Quicksand"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Quicksand"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #fefccf; /* background */
+            background-image: radial-gradient(#ffd1dc 10%, transparent 10%), radial-gradient(#cee7f0 10%, transparent 10%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            background-attachment: fixed;
+        }
+        
+        .cloud-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite;
+        }
+        
+        .cloud-shape-2 {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: morph-reverse 10s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+        
+        @keyframes morph-reverse {
+            0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            50% { border-radius: 60% 40% 50% 50% / 60% 40% 70% 40%; }
+            100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .squish-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 0 0 rgba(255, 209, 220, 0);
+        }
+        
+        .squish-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 209, 220, 0.4);
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-background/80 backdrop-blur-md dark:bg-surface-dim docked full-width top-0 sticky z-50 shadow-[0_4px_20px_rgba(255,209,220,0.3)] dark:shadow-none">
+<div class="flex justify-between items-center w-full px-container-padding py-stack-md max-w-[1200px] mx-auto hidden md:flex">
+<div class="font-headline-lg text-headline-lg font-extrabold text-primary dark:text-primary-fixed-dim">
+                PetMarshmallow
+            </div>
+<div class="flex items-center space-x-stack-lg">
+<a class="text-primary font-bold border-b-4 border-primary pb-1 font-label-lg text-label-lg hover:scale-105 transition-transform duration-200 active:scale-95 transition-all duration-150" href="#">소개</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-lg text-label-lg hover:scale-105 transition-transform duration-200 active:scale-95 transition-all duration-150" href="#">영상</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-lg text-label-lg hover:scale-105 transition-transform duration-200 active:scale-95 transition-all duration-150" href="#">팁&amp;스토리</a>
+</div>
+<div class="flex items-center space-x-stack-md">
+<div class="relative hidden lg:block">
+<input class="h-[40px] pl-4 pr-10 rounded-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary-container font-body-md text-on-surface" placeholder="검색..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-secondary cursor-pointer">search</span>
+</div>
+<button class="squish-btn bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-lg text-label-lg shadow-[0_4px_15px_rgba(255,209,220,0.4)] transition-all duration-200">
+                    구독하기
+                </button>
+</div>
+</div>
+<!-- Mobile Nav -->
+<div class="flex justify-between items-center w-full px-container-padding py-stack-md md:hidden">
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold text-primary">
+                PetMarshmallow
+            </div>
+<button class="text-primary p-2">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</nav>
+<main class="max-w-[1200px] mx-auto px-container-padding pb-section-gap relative">
+<!-- Hero Section -->
+<section class="mt-section-gap flex flex-col-reverse md:flex-row items-center justify-between gap-section-gap mb-[100px]">
+<div class="md:w-1/2 relative z-10 flex flex-col items-start gap-stack-lg float-animation" style="animation-delay: 0.5s;">
+<div class="inline-flex items-center gap-2 bg-secondary-container px-4 py-2 rounded-full font-label-sm text-label-sm text-on-secondary-container mb-2">
+<span class="material-symbols-outlined text-sm" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                    매일 업데이트 되는 귀여움
+                </div>
+<h1 class="font-display-lg text-display-lg md:text-[64px] leading-tight text-primary">
+                    우리 댕냥이들과 함께하는<br/>
+<span class="text-secondary relative inline-block">
+                        몽글몽글한 하루
+                        <svg class="absolute w-full h-4 -bottom-1 left-0 text-primary-container -z-10" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,10 Q50,20 100,10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="8"></path>
+</svg>
+</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                    바쁜 일상 속, 작고 따뜻한 위로가 필요하신가요? 솜사탕처럼 부드럽고 달콤한 반려동물들의 일상을 만나보세요. 당신의 하루가 핑크빛으로 물들 거예요.
+                </p>
+<div class="flex gap-stack-md mt-4">
+<button class="squish-btn bg-primary text-on-primary px-8 py-4 rounded-full font-label-lg text-label-lg shadow-[0_4px_15px_rgba(120,85,94,0.3)] transition-all duration-200 flex items-center gap-2">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                        영상 보러가기
+                    </button>
+</div>
+</div>
+<div class="md:w-1/2 relative flex justify-center items-center h-[400px] md:h-[600px] w-full">
+<!-- Background Blob -->
+<div class="absolute inset-0 bg-primary-container cloud-shape opacity-60 mix-blend-multiply filter blur-xl"></div>
+<div class="absolute inset-4 bg-tertiary-container cloud-shape-2 opacity-50 mix-blend-multiply filter blur-lg" style="animation-delay: -2s;"></div>
+<!-- Main Image -->
+<div class="relative z-10 w-full max-w-[500px] aspect-square rounded-[3rem] overflow-hidden shadow-[0_20px_50px_rgba(255,209,220,0.5)] border-8 border-surface-container-lowest">
+<img alt="Main Hero Dog" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5fWqvEdO-hAZ-M1KxH5MPkYt0qW88WwNVrMO1QVa8SYULOQ1qkm8kJxj-f9yUT5PK1kfHhQ0k4EuBf81y1YQxehJTtENcCndZpk3xmfDn_jRPeCqxw1xi9gKUMt4H0FRlHepq6Gp4-hbMW_q9MMeQFkkB1dsyEqq6fGzoaf77fsaswf1dhhYk1uQzkFzZlWPciJsAVA4wCAG5LTexMrUPuvPMFmXOqCpryGBRUVjR_HyJQWa8K3rF5l0RFlsHVt3hMS2wScv1wrQ"/>
+</div>
+<!-- Floating Decorative Elements -->
+<div class="absolute top-10 left-0 bg-surface-container-lowest p-3 rounded-full shadow-lg float-animation z-20 flex items-center justify-center text-primary" style="animation-delay: 1s;">
+<span class="material-symbols-outlined text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div class="absolute bottom-20 -right-5 bg-surface-container-lowest p-4 rounded-full shadow-lg float-animation z-20 flex items-center justify-center text-secondary" style="animation-delay: 0.2s;">
+<span class="material-symbols-outlined text-4xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">skeleton</span>
+</div>
+<div class="absolute top-1/2 -left-10 bg-primary-container text-on-primary-container px-4 py-2 rounded-full shadow-md float-animation z-20 font-label-sm text-label-sm rotate-[-12deg]" style="animation-delay: 2s;">
+                    #힐링타임
+                </div>
+</div>
+</section>
+<!-- Category Chips -->
+<section class="mb-section-gap overflow-x-auto pb-4 hide-scrollbar">
+<div class="flex gap-unit w-max mx-auto">
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-sm text-label-sm hover:scale-105 transition-transform">전체보기</button>
+<button class="bg-surface-container-highest text-on-surface-variant px-6 py-2 rounded-full font-label-sm text-label-sm hover:scale-105 transition-transform">강아지 ASMR</button>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-2 rounded-full font-label-sm text-label-sm hover:scale-105 transition-transform">아기 고양이</button>
+<button class="bg-tertiary-container text-on-tertiary-container px-6 py-2 rounded-full font-label-sm text-label-sm hover:scale-105 transition-transform">목욕 타임</button>
+<button class="bg-surface-container-highest text-on-surface-variant px-6 py-2 rounded-full font-label-sm text-label-sm hover:scale-105 transition-transform">간식 먹방</button>
+</div>
+</section>
+<!-- Healing Videos Section -->
+<section class="mb-[120px]">
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">spa</span>
+                        마음이 편안해지는 영상
+                    </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">오늘 하루의 피로를 사르르 녹여줄 마법 같은 시간</p>
+</div>
+<button class="text-secondary font-label-lg text-label-lg hover:text-primary transition-colors flex items-center">
+                    더보기 <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-lg">
+<!-- Video Card 1 -->
+<div class="group bg-surface-container-lowest rounded-[32px] p-4 shadow-[0_8px_30px_rgba(255,209,220,0.2)] hover:shadow-[0_15px_40px_rgba(255,209,220,0.4)] transition-all duration-300 hover:-translate-y-2 cursor-pointer flex flex-col h-full">
+<div class="relative w-full aspect-video rounded-3xl overflow-hidden mb-4">
+<img alt="Puppy sleeping" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro, soft-focus shot of a tiny golden retriever puppy sleeping peacefully in a fluffy pink blanket basket. The lighting is warm and bright, creating a light-mode, healing aesthetic. The color palette focuses on pastel pinks, creams, and gentle whites, evoking a cozy, marshmallow-like atmosphere. The mood is incredibly serene and kawaii." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjh-lh210rzqTYAhEO8l77yDjBGvqISbDCWFcIv5hTyVh_rpLkU4sNAvcYrFhjj3ZAkkm6z0grtAY9qglJHS-MmsH9x5y26syun1smEZXz6bU9DIEaeWV8vABB8J_DZFszDyyV5Ca8lANXbj3oAMtkWZDpnT6gETDUApY7KmD-H7h5PX2eLfi11QwZLbuzkr-S4NUfuCFt0X_Nr3hSKNwMJgsD9ObUARhZGaNTQtys7T0lilNOVMoJwlvt2oWaKuJgi6g0asyfCUA"/>
+<div class="absolute bottom-3 right-3 bg-inverse-surface/80 text-inverse-on-surface px-2 py-1 rounded-lg font-label-sm text-label-sm backdrop-blur-sm">
+                            12:45
+                        </div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 line-clamp-2 leading-tight">햇살 가득한 오후, 아기 리트리버의 달콤한 낮잠 ASMR</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-1 mb-3">새근새근 숨소리만 들어도 힐링되는 마법</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-2">
+<div class="flex gap-2">
+<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-md text-[10px] font-bold">#ASMR</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded-md text-[10px] font-bold">#강아지</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">조회수 12만회</span>
+</div>
+</div>
+<!-- Video Card 2 -->
+<div class="group bg-surface-container-lowest rounded-[32px] p-4 shadow-[0_8px_30px_rgba(206,231,240,0.3)] hover:shadow-[0_15px_40px_rgba(206,231,240,0.5)] transition-all duration-300 hover:-translate-y-2 cursor-pointer flex flex-col h-full">
+<div class="relative w-full aspect-video rounded-3xl overflow-hidden mb-4">
+<img alt="Kitten playing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A bright, playful image of a white kitten reaching up with its paws towards a pastel blue feather toy. The background is a soft, creamy minimalist space with rounded props. The lighting is diffused and cheerful. The color palette features baby blues, pure whites, and soft mint greens, maintaining a sweet, marshmallow-soft design language. The mood is joyful and energetic yet gentle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByYgkkRBVkmYWlt01BQVbVKuMn5PvlRN4sklP5vyHY95tsCQ-gZRWNVt4nW9xMsJRzGcHnVcmj3wrdvqM5G0dcJlgMLG0udoBO_j6eCXwLlxpaAvCEKgMFgnczpWy27-v-6x9Yt3fDLpeThdi_yHZNDrZvMznIGI-4CeDXIhfbbO4S02QhQFwrLYxqxcmn9nO0fxWTd4sNmFYpD3vP1GlEWNFFUw2mtzqxZfFq76kPUAgay3sc7LXuC9FqTKevsdOoH18rVXGoV2I"/>
+<div class="absolute bottom-3 right-3 bg-inverse-surface/80 text-inverse-on-surface px-2 py-1 rounded-lg font-label-sm text-label-sm backdrop-blur-sm">
+                            08:20
+                        </div>
+<div class="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 line-clamp-2 leading-tight">솜뭉치가 날아다녀요! 캣닢 인형과 첫 만남</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-1 mb-3">심장 폭행 주의, 너무 귀여워서 위험함</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-2">
+<div class="flex gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded-md text-[10px] font-bold">#고양이</span>
+<span class="bg-tertiary-container text-on-tertiary-container px-2 py-1 rounded-md text-[10px] font-bold">#장난감</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">조회수 8.5만회</span>
+</div>
+</div>
+<!-- Video Card 3 -->
+<div class="group bg-surface-container-lowest rounded-[32px] p-4 shadow-[0_8px_30px_rgba(182,230,230,0.3)] hover:shadow-[0_15px_40px_rgba(182,230,230,0.5)] transition-all duration-300 hover:-translate-y-2 cursor-pointer flex flex-col h-full md:hidden lg:flex">
+<div class="relative w-full aspect-video rounded-3xl overflow-hidden mb-4">
+<img alt="Dog taking bath" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A heartwarming photo of a small dog wrapped in a thick, fluffy white towel after a bath, looking happily at the camera. The setting is a minimalist, brightly lit bathroom with soft pink and cream tiles. The overall aesthetic is clean, soft, and comforting, aligning perfectly with a kawaii, pastel-toned digital design system. The atmosphere feels fresh and endearing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB18NwHDcTppLys7Hh8-sYoBUnqEquB0fDwRWRvqGI0gVqKS-9kR7lbaQchxxjy-mucdzEhslzFD5xUrdwa0E3qFYLVHOw2DbDk_IGROhcghgopeR1bZ4SgQi96vS46ecd0OMhu0BHfwNLYTMjyRWpKhpgR69_UMhyudLos9BIQJZpHAqSSii2prJCRu3ALo-DS9uMbJFUIXTUL1AERJoEmtvomMP3zjk-lqCb4MaAKyKN5Q1IMMUFyELwkjZK0dXHFS_59nmj-n_s"/>
+<div class="absolute bottom-3 right-3 bg-inverse-surface/80 text-inverse-on-surface px-2 py-1 rounded-lg font-label-sm text-label-sm backdrop-blur-sm">
+                            15:10
+                        </div>
+<div class="absolute inset-0 bg-tertiary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 line-clamp-2 leading-tight">뽀송뽀송 거품 목욕 시간, 세상 얌전한 천사견</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-1 mb-3">따뜻한 물에 노곤노곤 녹아내리는 중</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-2">
+<div class="flex gap-2">
+<span class="bg-tertiary-container text-on-tertiary-container px-2 py-1 rounded-md text-[10px] font-bold">#목욕</span>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded-md text-[10px] font-bold">#VLOG</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">조회수 21만회</span>
+</div>
+</div>
+</div>
+</section>
+<!-- User Stories / Testimonials in Speech Bubbles -->
+<section class="relative bg-surface-container-low rounded-[3rem] p-stack-lg md:p-[60px] overflow-hidden mb-section-gap border-4 border-surface-container-highest shadow-sm">
+<!-- Decorative background elements -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container rounded-full mix-blend-multiply filter blur-2xl opacity-50 translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-0 left-0 w-80 h-80 bg-secondary-container rounded-full mix-blend-multiply filter blur-2xl opacity-50 -translate-x-1/2 translate-y-1/2"></div>
+<div class="relative z-10 text-center mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">마시멜로 친구들의 이야기</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">구독자님들의 따뜻한 메시지가 가장 큰 힘이 돼요!</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+<!-- Bubble 1 -->
+<div class="flex flex-col items-center float-animation" style="animation-delay: 0.1s;">
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] rounded-bl-none shadow-[0_10px_25px_rgba(255,209,220,0.2)] mb-4 relative w-full border-2 border-primary-container">
+<div class="text-primary-fixed-dim text-4xl leading-none absolute -top-2 left-4">"</div>
+<p class="font-body-md text-body-md text-on-surface relative z-10 pt-2">
+                            퇴근하고 이 채널 영상 보는 게 제 유일한 낙이에요. 영상 색감도 너무 예쁘고, 아이들 노는 모습 보면 하루 스트레스가 다 날아가요.
+                        </p>
+</div>
+<div class="flex items-center gap-3 self-start pl-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">
+<span class="material-symbols-outlined text-sm">face_3</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg text-primary">망고보호자님</div>
+<div class="font-label-sm text-label-sm text-secondary">구독 1년차</div>
+</div>
+</div>
+</div>
+<!-- Bubble 2 -->
+<div class="flex flex-col items-center float-animation" style="animation-delay: 1.5s;">
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] rounded-br-none shadow-[0_10px_25px_rgba(206,231,240,0.2)] mb-4 relative w-full border-2 border-secondary-container">
+<div class="text-secondary-fixed-dim text-4xl leading-none absolute -top-2 left-4">"</div>
+<p class="font-body-md text-body-md text-on-surface relative z-10 pt-2">
+                            ASMR 영상 틀어놓고 자면 진짜 꿀잠 자요. 편집도 자극적이지 않고 부드러워서 아이들과 함께 보기에도 너무 좋아요!
+                        </p>
+</div>
+<div class="flex items-center gap-3 self-end pr-4 flex-row-reverse text-right">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">
+<span class="material-symbols-outlined text-sm">face_6</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg text-secondary">밤송이누나</div>
+<div class="font-label-sm text-label-sm text-tertiary">구독 6개월차</div>
+</div>
+</div>
+</div>
+<!-- Bubble 3 -->
+<div class="flex flex-col items-center float-animation" style="animation-delay: 0.8s;">
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] rounded-bl-none shadow-[0_10px_25px_rgba(182,230,230,0.2)] mb-4 relative w-full border-2 border-tertiary-container hidden md:block">
+<div class="text-tertiary-fixed-dim text-4xl leading-none absolute -top-2 left-4">"</div>
+<p class="font-body-md text-body-md text-on-surface relative z-10 pt-2">
+                            우울할 때마다 찾아와요. 하얀 솜뭉치들이 뛰어다니는 것만 봐도 힐링... 굿즈 나오면 무조건 살 거예요! 제발 만들어주세요.
+                        </p>
+</div>
+<div class="items-center gap-3 self-start pl-4 hidden md:flex">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-bold">
+<span class="material-symbols-outlined text-sm">face_4</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg text-tertiary">초코우유맘</div>
+<div class="font-label-sm text-label-sm text-secondary">열혈 팬</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container w-full rounded-t-[3rem] mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-container-padding py-[60px] max-w-[1200px] mx-auto gap-stack-lg">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="font-headline-md text-headline-md text-primary font-extrabold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">cloud</span>
+                    PetMarshmallow
+                </div>
+<p class="font-body-md text-body-md text-on-surface-variant text-center md:text-left max-w-xs">
+                    매일매일 당신의 입가에 미소를 선물할게요.<br/>우리 함께 따뜻한 시간을 만들어가요.
+                </p>
+</div>
+<div class="flex gap-stack-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-lg text-label-lg flex flex-col items-center gap-2 group" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined">smart_display</span>
+</div>
+                    YouTube
+                </a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-lg text-label-lg flex flex-col items-center gap-2 group" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined">photo_camera</span>
+</div>
+                    Instagram
+                </a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-lg text-label-lg flex flex-col items-center gap-2 group" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm group-hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</div>
+                    Contact
+                </a>
+</div>
+<div class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim">
+                © 2024 PetMarshmallow. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>
